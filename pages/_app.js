@@ -7,7 +7,7 @@ export default function App({ Component, pageProps }) {
       <Head>
         <link rel="icon" type="image/png" href="/logo.png" sizes="32x32" />
         <link rel="apple-touch-icon" href="/logo.png" sizes="180x180" />
-        <meta name="theme-color" content="#0a0a0f" />
+        <meta name="theme-color" content="#1c1c1e" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       </Head>

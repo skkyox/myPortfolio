@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
+import Seo, { SITE_URL } from '../components/Seo';
 
 /* ─── Skills (langue-neutre, aligné sur le design) ─── */
 const SKILLS = [
@@ -101,6 +102,25 @@ export default function Portfolio() {
     { href: '#contact', label: t.nav.contact },
   ];
 
+  const personJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: 'Théo Le Sommier',
+    jobTitle: t.hero.title,
+    description: t.seo.homeDescription,
+    url: SITE_URL,
+    image: `${SITE_URL}/profile.jpg`,
+    email: `mailto:${EMAIL}`,
+    sameAs: [LINKEDIN],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Lyon',
+      postalCode: '69007',
+      addressCountry: 'FR',
+    },
+    knowsAbout: ['React', 'React Native', 'Next.js', 'Vue.js', 'Shopify', 'Shopify Liquid', 'Headless commerce'],
+  };
+
   const LangToggle = ({ size = 12 }) => (
     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
       <button
@@ -121,11 +141,13 @@ export default function Portfolio() {
 
   return (
     <div style={{ background: '#1c1c1e', minHeight: '100vh', fontFamily: SANS }}>
+      <Seo
+        title={t.seo.homeTitle}
+        description={t.seo.homeDescription}
+        path="/"
+        jsonLd={personJsonLd}
+      />
       <Head>
-        <title>{`Théo Le Sommier — ${t.hero.title}`}</title>
-        <meta name="description" content={`Théo Le Sommier, ${t.hero.title} — Lyon`} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap"
           rel="stylesheet"
