@@ -1,4 +1,10 @@
 {
+  "seo": {
+    "homeTitle": "Théo Le Sommier — Web & Mobile Developer in Lyon",
+    "homeDescription": "Freelance web & mobile developer in Lyon. Expert in React, React Native, Next.js and Shopify (Liquid, Headless, maintenance). 6 years of experience for your e-commerce and app projects.",
+    "realisationsTitle": "Projects — Théo Le Sommier | Shopify & Web Work",
+    "realisationsDescription": "A selection of projects: Shopify e-commerce (Hydrogen, Liquid), showcase sites and SaaS applications. Freelance web & mobile developer in Lyon."
+  },
   "nav": {
     "stack": "Stack",
     "experience": "Experience",

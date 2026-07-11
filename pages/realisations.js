@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import { useEffect, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
+import Seo from '../components/Seo';
 
 const EMAIL = 'theo@deweto-agency.com';
 const LINKEDIN = 'https://www.linkedin.com/in/th%C3%A9o-le-sommier-39a8ba116/';
@@ -63,11 +64,12 @@ export default function Realisations() {
 
   return (
     <div style={{ background: '#1c1c1e', minHeight: '100vh', fontFamily: SANS }}>
+      <Seo
+        title={t.seo.realisationsTitle}
+        description={t.seo.realisationsDescription}
+        path="/realisations"
+      />
       <Head>
-        <title>{`${t.realisations.title2} — Théo Le Sommier`}</title>
-        <meta name="description" content={t.realisations.description} />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
       </Head>
 
