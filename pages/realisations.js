@@ -1,433 +1,262 @@
 import Head from 'next/head';
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from '../hooks/useTranslation';
-import LanguageSwitcher from '../components/LanguageSwitcher';
-import {
-  FaLinkedin,
-  FaEnvelope,
-  FaArrowRight,
-  FaArrowLeft,
-  FaBars,
-  FaTimes,
-  FaExternalLinkAlt,
-} from 'react-icons/fa';
-import { SiShopify, SiReact, SiNextdotjs, SiTailwindcss, SiFramer, SiSupabase, SiPrisma, SiOpenai } from 'react-icons/si';
 
-// ─── Scroll reveal hook ───
-function useReveal() {
-  const ref = useRef(null);
+const EMAIL = 'theo@deweto-agency.com';
+const LINKEDIN = 'https://www.linkedin.com/in/th%C3%A9o-le-sommier-39a8ba116/';
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
-    );
+const SANS = "'Work Sans', sans-serif";
+const DISPLAY = "'Big Shoulders Display', sans-serif";
 
-    const el = ref.current;
-    if (el) {
-      const reveals = el.querySelectorAll('.reveal');
-      reveals.forEach((r) => observer.observe(r));
-    }
-
-    return () => observer.disconnect();
-  }, []);
-
-  return ref;
-}
+const S = {
+  nav: { position: 'fixed', top: 0, left: 0, right: 0, zIndex: 50, background: '#1c1c1ee6', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', borderBottom: '1px solid #3a3a3d80' },
+  navLink: { fontFamily: SANS, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#d4d4d8', textDecoration: 'none' },
+  seal: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 34, height: 34, borderRadius: 8, background: '#f0c419', color: '#1c1c1e', fontFamily: DISPLAY, fontWeight: 800, fontSize: 15, textDecoration: 'none', transform: 'rotate(-3deg)' },
+  statLabel: { fontFamily: SANS, fontSize: 11, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#8b8b8f', marginTop: 6 },
+  eyebrow: { fontFamily: SANS, fontSize: 11, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#f0c419', margin: '0 0 8px' },
+  techTag: { fontFamily: SANS, fontSize: 11, letterSpacing: '0.05em', color: '#c4c4c9', border: '1px solid #3a3a3d', padding: '5px 12px', borderRadius: 4 },
+  btnPrimary: { display: 'inline-flex', alignItems: 'center', gap: 8, background: '#f0c419', color: '#1c1c1e', fontFamily: SANS, fontSize: 13, fontWeight: 600, letterSpacing: '0.05em', padding: '14px 24px', textDecoration: 'none', transition: 'background 0.3s', borderRadius: 4 },
+  btnDark: { display: 'inline-flex', alignItems: 'center', gap: 8, background: '#1c1c1e', color: '#f0c419', fontFamily: SANS, fontSize: 13, fontWeight: 600, letterSpacing: '0.05em', padding: '16px 28px', textDecoration: 'none', transition: 'background 0.3s', borderRadius: 4 },
+  btnDarkOutline: { display: 'inline-flex', alignItems: 'center', gap: 8, background: 'transparent', color: '#1c1c1e', border: '1.5px solid #1c1c1e', fontFamily: SANS, fontSize: 13, fontWeight: 600, letterSpacing: '0.05em', padding: '16px 28px', textDecoration: 'none', transition: 'all 0.3s', borderRadius: 4 },
+};
 
 export default function Realisations() {
-  const { t } = useTranslation();
+  const { t, locale, switchLocale } = useTranslation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [activeProject, setActiveProject] = useState(null);
-  const containerRef = useReveal();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const closeMenu = useCallback(() => setMenuOpen(false), []);
-
-  const profile = {
-    name: "Theo Le Sommier",
-    email: "theo@deweto-agency.com",
-    linkedin: "https://www.linkedin.com/in/th%C3%A9o-le-sommier-39a8ba116/",
-  };
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add('dc-in');
+        });
+      },
+      { threshold: 0.12 }
+    );
+    document.querySelectorAll('.dc-reveal').forEach((el) => obs.observe(el));
+    return () => obs.disconnect();
+  }, [locale]);
 
   const projects = [
-    {
-      id: 'plots-terrasse',
-      name: 'Plots & Terrasse',
-      subtitle: t.realisations.projects.plotsTerrasse.subtitle,
-      description: t.realisations.projects.plotsTerrasse.description,
-      image: '/realisations/plots-et-terrasse.png',
-      tech: [
-        { name: 'Shopify', icon: <SiShopify /> },
-        { name: 'Hydrogen', icon: <SiReact /> },
-        { name: 'React', icon: <SiReact /> },
-      ],
-      color: '#f97316',
-      year: '2026',
-      type: t.realisations.projects.plotsTerrasse.type,
-      url: 'https://plotsetterrasse.fr/',
-    },
-    {
-      id: 'bullehit-vape',
-      name: 'BulleHit Vape',
-      subtitle: t.realisations.projects.bullehitVape.subtitle,
-      description: t.realisations.projects.bullehitVape.description,
-      image: '/realisations/bullehitvape.png',
-      tech: [
-        { name: 'Shopify', icon: <SiShopify /> },
-        { name: 'Hydrogen', icon: <SiReact /> },
-        { name: 'React', icon: <SiReact /> },
-      ],
-      color: '#a855f7',
-      year: '2026',
-      type: t.realisations.projects.bullehitVape.type,
-      url: 'https://bullehit-vape.fr/',
-    },
-    {
-      id: 'deweto-agency',
-      name: 'Deweto Agency',
-      subtitle: t.realisations.projects.dewetoAgency.subtitle,
-      description: t.realisations.projects.dewetoAgency.description,
-      image: '/realisations/deweto-agency.png',
-      tech: [
-        { name: 'Next.js', icon: <SiNextdotjs /> },
-        { name: 'TailwindCSS', icon: <SiTailwindcss /> },
-        { name: 'Framer Motion', icon: <SiFramer /> },
-      ],
-      color: '#06b6d4',
-      year: '2026',
-      type: t.realisations.projects.dewetoAgency.type,
-      url: 'https://deweto-agency.com/',
-    },
-    {
-      id: 'tokima',
-      name: 'Tokima',
-      subtitle: t.realisations.projects.tokima.subtitle,
-      description: t.realisations.projects.tokima.description,
-      image: '/realisations/tokima.png',
-      tech: [
-        { name: 'Next.js', icon: <SiNextdotjs /> },
-        { name: 'Supabase', icon: <SiSupabase /> },
-        { name: 'Prisma', icon: <SiPrisma /> },
-        { name: 'TailwindCSS', icon: <SiTailwindcss /> },
-      ],
-      color: '#b5856d',
-      year: '2026',
-      type: t.realisations.projects.tokima.type,
-    },
-    {
-      id: 'callmemaybe',
-      name: 'CallMeMaybe',
-      subtitle: t.realisations.projects.callMeMaybe.subtitle,
-      description: t.realisations.projects.callMeMaybe.description,
-      image: '/realisations/callmemaybe.png',
-      tech: [
-        { name: 'Next.js', icon: <SiNextdotjs /> },
-        { name: 'TailwindCSS', icon: <SiTailwindcss /> },
-      ],
-      color: '#f59e0b',
-      year: '2026',
-      type: t.realisations.projects.callMeMaybe.type,
-      url: 'https://call-me-maybe-beta.vercel.app/',
-    },
-    {
-      id: 'leadscraper',
-      name: 'LeadScraper Pro',
-      subtitle: t.realisations.projects.leadScraper.subtitle,
-      description: t.realisations.projects.leadScraper.description,
-      image: '/realisations/leadscraper.png',
-      tech: [
-        { name: 'Next.js', icon: <SiNextdotjs /> },
-        { name: 'TailwindCSS', icon: <SiTailwindcss /> },
-      ],
-      color: '#4f46e5',
-      year: '2026',
-      type: t.realisations.projects.leadScraper.type,
-    },
-    {
-      id: 'boostmyclass',
-      name: 'BoostMyClass',
-      subtitle: t.realisations.projects.boostMyClass.subtitle,
-      description: t.realisations.projects.boostMyClass.description,
-      image: '/realisations/boostmyclass.png',
-      tech: [
-        { name: 'Next.js', icon: <SiNextdotjs /> },
-        { name: 'Supabase', icon: <SiSupabase /> },
-        { name: 'Prisma', icon: <SiPrisma /> },
-        { name: 'TailwindCSS', icon: <SiTailwindcss /> },
-      ],
-      color: '#c026d3',
-      year: '2026',
-      type: t.realisations.projects.boostMyClass.type,
-    },
+    { id: 'plots-terrasse', name: 'Plots & Terrasse', subtitle: t.realisations.projects.plotsTerrasse.subtitle, description: t.realisations.projects.plotsTerrasse.description, image: '/realisations/plots-et-terrasse.png', tech: ['Shopify', 'Hydrogen', 'React'], year: '2026', type: t.realisations.projects.plotsTerrasse.type, url: 'https://plotsetterrasse.fr/' },
+    { id: 'bullehit-vape', name: 'BulleHit Vape', subtitle: t.realisations.projects.bullehitVape.subtitle, description: t.realisations.projects.bullehitVape.description, image: '/realisations/bullehitvape.png', tech: ['Shopify', 'Hydrogen', 'React'], year: '2026', type: t.realisations.projects.bullehitVape.type, url: 'https://bullehit-vape.fr/' },
+    { id: 'deweto-agency', name: 'Deweto Agency', subtitle: t.realisations.projects.dewetoAgency.subtitle, description: t.realisations.projects.dewetoAgency.description, image: '/realisations/deweto-agency.png', tech: ['Next.js', 'TailwindCSS', 'Framer Motion'], year: '2026', type: t.realisations.projects.dewetoAgency.type, url: 'https://deweto-agency.com/' },
+    { id: 'tokima', name: 'Tokima', subtitle: t.realisations.projects.tokima.subtitle, description: t.realisations.projects.tokima.description, image: '/realisations/tokima.png', tech: ['Next.js', 'Supabase', 'Prisma', 'TailwindCSS'], year: '2026', type: t.realisations.projects.tokima.type },
+    { id: 'callmemaybe', name: 'CallMeMaybe', subtitle: t.realisations.projects.callMeMaybe.subtitle, description: t.realisations.projects.callMeMaybe.description, image: '/realisations/callmemaybe.png', tech: ['Next.js', 'TailwindCSS'], year: '2026', type: t.realisations.projects.callMeMaybe.type, url: 'https://call-me-maybe-beta.vercel.app/' },
+    { id: 'leadscraper', name: 'LeadScraper Pro', subtitle: t.realisations.projects.leadScraper.subtitle, description: t.realisations.projects.leadScraper.description, image: '/realisations/leadscraper.png', tech: ['Next.js', 'TailwindCSS'], year: '2026', type: t.realisations.projects.leadScraper.type },
+    { id: 'boostmyclass', name: 'BoostMyClass', subtitle: t.realisations.projects.boostMyClass.subtitle, description: t.realisations.projects.boostMyClass.description, image: '/realisations/boostmyclass.png', tech: ['Next.js', 'Supabase', 'Prisma', 'TailwindCSS'], year: '2026', type: t.realisations.projects.boostMyClass.type },
   ];
 
   const navLinks = [
-    { href: "/", label: t.realisations.nav.home },
-    { href: "#projets", label: t.realisations.nav.projects },
-    { href: "#contact", label: t.realisations.nav.contact },
+    { href: '/', label: t.realisations.nav.home },
+    { href: '#projets', label: t.realisations.nav.projects },
+    { href: '#contact', label: t.realisations.nav.contact },
   ];
 
+  const LangToggle = ({ size = 12 }) => (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+      <button onClick={() => switchLocale('fr')} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontFamily: SANS, fontSize: size, letterSpacing: '0.06em', color: locale === 'fr' ? '#f6efe9' : '#8b8b8f', fontWeight: locale === 'fr' ? 600 : 400 }}>FR</button>
+      <span style={{ color: '#52525a' }}>/</span>
+      <button onClick={() => switchLocale('en')} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontFamily: SANS, fontSize: size, letterSpacing: '0.06em', color: locale === 'en' ? '#f6efe9' : '#8b8b8f', fontWeight: locale === 'en' ? 600 : 400 }}>EN</button>
+    </div>
+  );
+
   return (
-    <div ref={containerRef} className="grain">
+    <div style={{ background: '#1c1c1e', minHeight: '100vh', fontFamily: SANS }}>
       <Head>
-        <title>{`${t.realisations.title2} — ${profile.name}`}</title>
+        <title>{`${t.realisations.title2} — Théo Le Sommier`}</title>
         <meta name="description" content={t.realisations.description} />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
       </Head>
 
-      {/* ═══ NAVIGATION ═══ */}
-      <nav className={`nav-glass fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? 'shadow-lg shadow-black/20' : ''}`}>
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <a href="/" className="flex items-center gap-3 group">
-            <img src="/logo.png" alt="Logo" className="w-10 h-10 rounded-lg transition-transform duration-300 group-hover:scale-110" />
-            <span className="font-display font-bold text-sm tracking-widest text-primary hidden sm:block">THEO</span>
-          </a>
+      {/* ═══ NAV ═══ */}
+      <nav style={S.nav}>
+        <div style={{ maxWidth: 1180, margin: '0 auto', padding: '20px 32px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+          <a href="/" style={S.seal}>TS</a>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="nav-desktop" style={{ display: 'flex', alignItems: 'center', gap: 36 }}>
             {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                className="nav-link"
-              >
-                {link.label}
-              </a>
+              <a key={link.href} href={link.href} style={S.navLink} className="nav-link">{link.label}</a>
             ))}
-            <LanguageSwitcher />
+            <div style={{ marginLeft: 8 }}><LangToggle /></div>
           </div>
 
-          {/* Mobile burger */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden text-xl text-zinc-400 hover:text-primary transition-colors"
-            aria-label="Menu"
-          >
-            {menuOpen ? <FaTimes /> : <FaBars />}
+          <button className="nav-burger" onClick={() => setMenuOpen(true)} aria-label="Menu" style={{ display: 'none', background: 'none', border: 'none', cursor: 'pointer', padding: 6 }}>
+            <span style={{ display: 'block', width: 24, height: 2, background: '#f6efe9', margin: '5px 0', borderRadius: 2 }} />
+            <span style={{ display: 'block', width: 24, height: 2, background: '#f6efe9', margin: '5px 0', borderRadius: 2 }} />
+            <span style={{ display: 'block', width: 24, height: 2, background: '#f6efe9', margin: '5px 0', borderRadius: 2 }} />
           </button>
         </div>
       </nav>
 
-      {/* Mobile fullscreen menu */}
-      <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
-        <button onClick={closeMenu} className="absolute top-6 right-6 text-2xl text-zinc-400 hover:text-primary">
-          <FaTimes />
-        </button>
-        {navLinks.map((link) => (
-          <a key={link.label} href={link.href} onClick={closeMenu}>
-            {link.label}
-          </a>
-        ))}
-        <LanguageSwitcher />
-      </div>
+      {/* ═══ MOBILE MENU ═══ */}
+      {menuOpen && (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 60, background: '#1c1c1e', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 28 }}>
+          <button onClick={() => setMenuOpen(false)} aria-label="Fermer" style={{ position: 'absolute', top: 24, right: 28, background: 'none', border: 'none', cursor: 'pointer', color: '#f6efe9', fontSize: 30, lineHeight: 1, fontFamily: SANS }}>×</button>
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)} style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 30, letterSpacing: '0.04em', textTransform: 'uppercase', color: '#f6efe9', textDecoration: 'none' }}>{link.label}</a>
+          ))}
+          <div style={{ marginTop: 12 }}><LangToggle size={16} /></div>
+        </div>
+      )}
 
       {/* ═══ HERO ═══ */}
-      <section className="mesh-gradient min-h-[60vh] flex items-center relative pt-20">
-        <div className="blob blob-1"></div>
-        <div className="blob blob-2"></div>
-        <div className="blob blob-3"></div>
+      <section style={{ position: 'relative', paddingTop: 150, paddingBottom: 40, overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', top: '-14%', right: '-8%', width: 560, height: 560, borderRadius: '50%', background: 'radial-gradient(circle at 35% 35%,#f0c419,#e0ab0a 70%)', opacity: 0.14, filter: 'blur(2px)' }} />
 
-        <div className="max-w-6xl mx-auto px-6 py-20 w-full">
-          <div className="reveal">
-            <a href="/" className="inline-flex items-center gap-2 text-primary text-sm font-display font-semibold tracking-wider uppercase mb-8 hover:gap-3 transition-all duration-300">
-              <FaArrowLeft className="text-xs" />
-              <span>{t.realisations.backToPortfolio}</span>
-            </a>
+        <div style={{ maxWidth: 1180, margin: '0 auto', padding: '0 32px', position: 'relative', zIndex: 1 }}>
+          <a href="/" className="dc-reveal back-link" style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontFamily: SANS, fontSize: 12, fontWeight: 600, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#f0c419', textDecoration: 'none', marginBottom: 32 }}>
+            ← {t.realisations.backToPortfolio}
+          </a>
+
+          <div className="dc-reveal">
+            <p style={S.eyebrow}>{t.realisations.subtitle}</p>
+            <h1 style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 'clamp(3rem,8vw,7rem)', lineHeight: 0.88, color: '#f6efe9', margin: '0 0 28px', letterSpacing: '-0.01em', textTransform: 'uppercase' }}>
+              {t.realisations.title1} <span style={{ color: '#f0c419' }}>{t.realisations.title2}</span>
+            </h1>
           </div>
 
-          <div className="reveal reveal-delay-1">
-            <div className="section-heading mb-4">
-              <span className="heading-accent">04</span>
-              <p className="hero-subtitle text-primary text-xs mb-3 tracking-[0.2em]">{t.realisations.subtitle}</p>
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold text-white" style={{ lineHeight: '0.95', letterSpacing: '-0.03em' }}>
-                {t.realisations.title1}<br />
-                <span className="text-primary">{t.realisations.title2}</span>
-              </h1>
-            </div>
-          </div>
+          <p className="dc-reveal" style={{ fontFamily: SANS, fontSize: 17, lineHeight: 1.7, color: '#d4d4d8', maxWidth: 560, margin: '0 0 44px' }}>{t.realisations.description}</p>
 
-          <p className="reveal reveal-delay-2 text-zinc-400 text-base leading-relaxed max-w-lg mt-8">
-            {t.realisations.description}
-          </p>
-
-          {/* Stats */}
-          <div className="reveal reveal-delay-3 flex gap-10 mt-10">
-            <div>
-              <div className="stat-number">7</div>
-              <div className="stat-label">{t.realisations.projectsCount}</div>
-            </div>
-            <div>
-              <div className="stat-number">2</div>
-              <div className="stat-label">{t.realisations.ecommerce}</div>
-            </div>
-            <div>
-              <div className="stat-number">4</div>
-              <div className="stat-label">{t.realisations.saas}</div>
-            </div>
+          <div className="dc-reveal" style={{ display: 'flex', gap: 48, flexWrap: 'wrap' }}>
+            {[['7', t.realisations.projectsCount], ['2', t.realisations.ecommerce], ['4', t.realisations.saas]].map(([value, label]) => (
+              <div key={label}>
+                <div style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 46, color: '#f0c419', lineHeight: 1 }}>{value}</div>
+                <div style={S.statLabel}>{label}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* ═══ PROJECTS ═══ */}
-      <section id="projets" className="py-24 md:py-32 relative">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="space-y-32">
-            {projects.map((project, idx) => (
-              <div
-                key={project.id}
-                className={`reveal reveal-delay-1 project-showcase ${idx % 2 !== 0 ? 'project-showcase--reversed' : ''}`}
-                onMouseEnter={() => setActiveProject(project.id)}
-                onMouseLeave={() => setActiveProject(null)}
-              >
-                {/* Project number */}
-                <div className="project-showcase__number" style={{ color: project.color }}>
-                  {String(idx + 1).padStart(2, '0')}
+      <section id="projets" style={{ padding: '80px 32px 120px' }}>
+        <div style={{ maxWidth: 1180, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 100 }}>
+          {projects.map((project, idx) => {
+            const reversed = idx % 2 !== 0;
+            return (
+              <div key={project.id} className="dc-reveal project-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 56, alignItems: 'center' }}>
+                {/* Screenshot */}
+                <div className="project-media" style={{ order: reversed ? 2 : 1, position: 'relative' }}>
+                  <span style={{ position: 'absolute', top: -46, left: -6, fontFamily: DISPLAY, fontWeight: 800, fontSize: 84, lineHeight: 1, color: '#f0c41926', zIndex: 0, pointerEvents: 'none' }}>{String(idx + 1).padStart(2, '0')}</span>
+                  <div style={{ position: 'relative', zIndex: 1, border: '1px solid #3a3a3d', borderRadius: 10, overflow: 'hidden', background: '#141416', boxShadow: '0 24px 60px -30px rgba(0,0,0,0.8)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', borderBottom: '1px solid #2a2a2d', background: '#1c1c1e' }}>
+                      <div style={{ display: 'flex', gap: 6 }}>
+                        <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#ff5f57', display: 'block' }} />
+                        <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#febc2e', display: 'block' }} />
+                        <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#28c840', display: 'block' }} />
+                      </div>
+                      <span style={{ fontFamily: SANS, fontSize: 11, color: '#8b8b8f', letterSpacing: '0.03em' }}>
+                        {project.url ? project.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : project.name.toLowerCase().replace(/\s+/g, '')}
+                      </span>
+                    </div>
+                    <div style={{ aspectRatio: '16 / 11', overflow: 'hidden' }}>
+                      <img src={project.image} alt={project.name} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }} />
+                    </div>
+                  </div>
                 </div>
 
-                <div className={`project-showcase__grid ${idx % 2 !== 0 ? 'md:flex-row-reverse' : ''}`}>
-                  {/* Screenshot */}
-                  <div className="project-showcase__image-wrap">
-                    <div
-                      className="project-showcase__image-frame block"
-                      style={{ '--project-color': project.color }}
-                    >
-                      {/* Browser chrome */}
-                      <div className="project-showcase__browser-bar">
-                        <div className="project-showcase__browser-dots">
-                          <span style={{ background: '#ff5f57' }}></span>
-                          <span style={{ background: '#febc2e' }}></span>
-                          <span style={{ background: '#28c840' }}></span>
-                        </div>
-                        <div className="project-showcase__browser-url">
-                          <span>{project.url ? project.url.replace(/^https?:\/\//, '').replace(/\/$/, '') : project.name}</span>
-                        </div>
-                      </div>
-                      <div className="project-showcase__screenshot">
-                        <img
-                          src={project.image}
-                          alt={project.name}
-                          className="w-full h-full object-cover object-top"
-                        />
-                      </div>
-                      {/* Glow effect */}
-                      <div
-                        className="project-showcase__glow"
-                        style={{ background: `radial-gradient(ellipse at center, ${project.color}20, transparent 70%)` }}
-                      ></div>
+                {/* Info */}
+                <div style={{ order: reversed ? 1 : 2 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16 }}>
+                    <span style={{ fontFamily: SANS, fontSize: 11, fontWeight: 600, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#f0c419' }}>{project.type}</span>
+                    <span style={{ width: 28, height: 1, background: '#3a3a3d' }} />
+                    <span style={{ fontFamily: SANS, fontSize: 12, color: '#8b8b8f' }}>{project.year}</span>
+                  </div>
+
+                  <h2 style={{ fontFamily: DISPLAY, fontWeight: 700, fontSize: 'clamp(2rem,3.4vw,2.8rem)', color: '#f6efe9', margin: '0 0 6px', textTransform: 'uppercase', lineHeight: 1 }}>{project.name}</h2>
+                  <p style={{ fontFamily: SANS, fontSize: 13, fontWeight: 500, color: '#a3a3a8', margin: '0 0 20px' }}>{project.subtitle}</p>
+
+                  <p style={{ fontFamily: SANS, fontSize: 15, lineHeight: 1.7, color: '#d4d4d8', maxWidth: 520, margin: '0 0 24px' }}>{project.description}</p>
+
+                  <div style={{ marginBottom: 28 }}>
+                    <p style={{ fontFamily: SANS, fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#8b8b8f', margin: '0 0 12px' }}>{t.realisations.technologies}</p>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                      {project.tech.map((tech) => (
+                        <span key={tech} style={S.techTag}>{tech}</span>
+                      ))}
                     </div>
                   </div>
 
-                  {/* Info */}
-                  <div className="project-showcase__info">
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className="text-xs font-display font-semibold tracking-[0.15em] uppercase" style={{ color: project.color }}>
-                        {project.type}
-                      </span>
-                      <span className="w-8 h-px" style={{ background: project.color, opacity: 0.4 }}></span>
-                      <span className="text-xs text-zinc-500 font-display font-semibold">{project.year}</span>
-                    </div>
-
-                    <h2 className="text-3xl sm:text-4xl font-display font-bold text-white mb-2" style={{ lineHeight: 1.1 }}>
-                      {project.name}
-                    </h2>
-                    <p className="text-zinc-500 text-sm font-display font-medium mb-6">{project.subtitle}</p>
-
-                    <p className="text-zinc-400 text-sm leading-relaxed mb-8">
-                      {project.description}
-                    </p>
-
-                    {/* Tech stack */}
-                    <div className="mb-8">
-                      <p className="text-xs font-display font-semibold tracking-[0.15em] uppercase text-zinc-500 mb-3">{t.realisations.technologies}</p>
-                      <div className="flex flex-wrap gap-3">
-                        {project.tech.map((tech, i) => (
-                          <div
-                            key={i}
-                            className="project-tech-pill"
-                            style={{ '--pill-color': project.color }}
-                          >
-                            <span className="text-base" style={{ color: project.color }}>{tech.icon}</span>
-                            <span className="text-sm font-medium text-zinc-300">{tech.name}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Visit link */}
-                    {project.url && (
-                      <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-primary inline-flex"
-                        style={{ background: `linear-gradient(135deg, ${project.color}, ${project.color}cc)` }}
-                      >
-                        <FaExternalLinkAlt className="text-xs" />
-                        <span>{t.realisations.visitSite}</span>
-                        <FaArrowRight className="text-xs" />
-                      </a>
-                    )}
-                  </div>
+                  {project.url && (
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" style={S.btnPrimary} className="btn-primary">
+                      {t.realisations.visitSite} ↗
+                    </a>
+                  )}
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* ═══ CTA SECTION ═══ */}
-      <section className="py-24 md:py-32 relative">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="reveal cta-card">
-            <div className="cta-card__inner">
-              <div className="text-center">
-                <p className="hero-subtitle text-primary text-xs mb-4 tracking-[0.2em]">{t.realisations.ctaSubtitle}</p>
-                <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-white mb-6">
-                  {t.realisations.ctaTitle1}<br />
-                  <span className="text-primary">{t.realisations.ctaTitle2}</span>
-                </h2>
-                <p className="text-zinc-400 max-w-md mx-auto leading-relaxed mb-10">
-                  {t.realisations.ctaDescription}
-                </p>
-                <div className="flex flex-col sm:flex-row justify-center gap-4">
-                  <a href={`mailto:${profile.email}`} className="btn-primary">
-                    <FaEnvelope />
-                    <span>{t.realisations.contactMe}</span>
-                    <FaArrowRight className="text-xs" />
-                  </a>
-                  <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="btn-outline">
-                    <FaLinkedin />
-                    <span>LinkedIn</span>
-                  </a>
-                </div>
-              </div>
+      {/* ═══ TMA SHOPIFY ═══ */}
+      <section style={{ padding: '0 32px 40px' }}>
+        <div className="dc-reveal tma-card" style={{ maxWidth: 1180, margin: '0 auto', border: '1px solid #3a3a3d', borderRadius: 14, padding: 48, display: 'grid', gridTemplateColumns: 'auto 1fr', gap: 56, alignItems: 'center', background: 'linear-gradient(135deg,#f0c4190f,transparent 55%)' }}>
+          <div className="tma-stat" style={{ textAlign: 'center', borderRight: '1px solid #3a3a3d', paddingRight: 56 }}>
+            <div style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 104, color: '#f0c419', lineHeight: 0.85 }}>{t.realisations.tma.statValue}</div>
+            <div style={{ fontFamily: SANS, fontSize: 11, letterSpacing: '0.14em', textTransform: 'uppercase', color: '#8b8b8f', marginTop: 10 }}>{t.realisations.tma.statLabel}</div>
+          </div>
+          <div>
+            <p style={S.eyebrow}>{t.realisations.tma.subtitle}</p>
+            <h2 style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 'clamp(1.9rem,3vw,2.6rem)', color: '#f6efe9', margin: '0 0 16px', textTransform: 'uppercase', lineHeight: 1 }}>{t.realisations.tma.title}</h2>
+            <p style={{ fontFamily: SANS, fontSize: 15, lineHeight: 1.7, color: '#d4d4d8', maxWidth: 640, margin: '0 0 22px' }}>{t.realisations.tma.description}</p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              {['Shopify', 'Liquid', 'Headless', 'SEO / Perf', 'Support'].map((tech) => (
+                <span key={tech} style={S.techTag}>{tech}</span>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* ═══ FOOTER ═══ */}
-      <footer id="contact" className="py-16 relative">
-        <div className="max-w-6xl mx-auto px-6 relative z-10">
-          <div className="gradient-line mb-8"></div>
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-600">
-            <p>&copy; {new Date().getFullYear()} {profile.name}</p>
-            <p className="font-display tracking-[0.2em] uppercase">{t.realisations.footer} &bull; Lyon</p>
+      {/* ═══ CONTACT / FOOTER ═══ */}
+      <footer id="contact" style={{ padding: '120px 32px 48px', background: '#f0c419', position: 'relative', overflow: 'hidden' }}>
+        <div style={{ position: 'absolute', bottom: '-20%', left: '-8%', width: 500, height: 500, borderRadius: '50%', background: '#1c1c1e', opacity: 0.06 }} />
+
+        <div className="dc-reveal" style={{ maxWidth: 900, margin: '0 auto', textAlign: 'center', position: 'relative', zIndex: 1 }}>
+          <p style={{ fontFamily: SANS, fontSize: 11, letterSpacing: '0.28em', textTransform: 'uppercase', color: '#3a3a1e', margin: '0 0 8px' }}>{t.realisations.ctaSubtitle}</p>
+          <h2 style={{ fontFamily: DISPLAY, fontWeight: 800, fontSize: 'clamp(2.6rem,6vw,5rem)', lineHeight: 0.92, color: '#1c1c1e', margin: '0 0 28px', textTransform: 'uppercase' }}>
+            {t.realisations.ctaTitle1} <span style={{ color: '#f6efe9', WebkitTextStroke: '1.5px #1c1c1e' }}>{t.realisations.ctaTitle2}</span>
+          </h2>
+          <p style={{ fontFamily: SANS, fontSize: 16, lineHeight: 1.7, color: '#3a3a1e', maxWidth: 460, margin: '0 auto 48px' }}>{t.realisations.ctaDescription}</p>
+
+          <div style={{ display: 'flex', gap: 16, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 96 }}>
+            <a href={`mailto:${EMAIL}`} style={S.btnDark} className="btn-dark">{t.realisations.contactMe} →</a>
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" style={S.btnDarkOutline} className="btn-dark-outline">LinkedIn</a>
+          </div>
+        </div>
+
+        <div style={{ maxWidth: 1180, margin: '0 auto', position: 'relative', zIndex: 1 }}>
+          <div style={{ height: 1, background: '#1c1c1e30', marginBottom: 24 }} />
+          <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, fontFamily: SANS, fontSize: 12, color: '#3a3a1e' }}>
+            <span>© {new Date().getFullYear()} Théo Le Sommier</span>
+            <span style={{ letterSpacing: '0.15em', textTransform: 'uppercase' }}>{t.realisations.footer} • Lyon</span>
           </div>
         </div>
       </footer>
+
+      <style jsx global>{`
+        ::selection { background: #f0c419; color: #1c1c1e; }
+        .dc-reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1); }
+        .dc-reveal.dc-in { opacity: 1; transform: none; }
+        .nav-link:hover { color: #f0c419; }
+        .back-link:hover { color: #f7db66; }
+        .btn-primary:hover { background: #f7db66; }
+        .btn-dark:hover { background: #0f0f10; }
+        .btn-dark-outline:hover { background: #1c1c1e; color: #f0c419; }
+        @media (max-width: 900px) {
+          .nav-desktop { display: none !important; }
+          .nav-burger { display: block !important; }
+          .project-grid { grid-template-columns: 1fr !important; gap: 28px !important; }
+          .project-media { order: 1 !important; }
+          .project-grid > div:last-child { order: 2 !important; }
+          .tma-card { grid-template-columns: 1fr !important; gap: 28px !important; padding: 32px !important; }
+          .tma-stat { border-right: none !important; border-bottom: 1px solid #3a3a3d; padding-right: 0 !important; padding-bottom: 24px; }
+        }
+      `}</style>
     </div>
   );
 }

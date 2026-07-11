@@ -13,6 +13,7 @@
     "yearsXp": "Years of XP",
     "projects": "Projects",
     "startups": "Startups",
+    "shops": "Shops on retainer",
     "contactMe": "Contact Me",
     "scroll": "Scroll"
   },
@@ -30,7 +31,7 @@
         "role": "Freelance Developer",
         "company": "DEWETO Agency",
         "period": "Jun 2024 — Present",
-        "desc": "Diverse freelance work: creation of two e-commerce sites with Hydrogen and Shopify, development of several showcase websites, and design of SaaS products as personal projects."
+        "desc": "Diverse freelance work: creation of two e-commerce sites with Hydrogen and Shopify, ongoing maintenance (TMA) of 10+ Shopify stores — enhancements, fixes and optimizations —, development of several showcase websites, and design of SaaS products as personal projects."
       },
       "superconnectr": {
         "role": "React Native Developer",
@@ -97,6 +98,14 @@
     "ecommerce": "E-commerce",
     "showcase": "Showcase",
     "saas": "SaaS",
+    "shopsTma": "Shops on retainer",
+    "tma": {
+      "subtitle": "Ongoing support",
+      "title": "Shopify Maintenance & Support",
+      "description": "Beyond new builds, I handle ongoing application maintenance (TMA) for Shopify stores: enhancements, bug fixes, performance optimizations and day-to-day support for 10+ merchants.",
+      "statValue": "10+",
+      "statLabel": "Stores supported"
+    },
     "technologies": "Technologies",
     "visitSite": "Visit site",
     "ctaSubtitle": "Next project?",
