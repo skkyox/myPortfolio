@@ -13,6 +13,7 @@
     "yearsXp": "Ans d'XP",
     "projects": "Projets",
     "startups": "Startups",
+    "shops": "Shops en TMA",
     "contactMe": "Me Contacter",
     "scroll": "Scroll"
   },
@@ -30,7 +31,7 @@
         "role": "Développeur Freelance",
         "company": "DEWETO Agency",
         "period": "Juin 2024 — Aujourd'hui",
-        "desc": "Activité freelance variée : création de deux sites e-commerce avec Hydrogen et Shopify, développement de plusieurs sites vitrines, et conception de SaaS dans le cadre de projets personnels."
+        "desc": "Activité freelance variée : création de deux sites e-commerce avec Hydrogen et Shopify, TMA (tierce maintenance applicative) de plus de 10 boutiques Shopify — évolutions, correctifs et optimisations —, développement de plusieurs sites vitrines, et conception de SaaS dans le cadre de projets personnels."
       },
       "superconnectr": {
         "role": "Développeur React Native",
@@ -97,6 +98,14 @@
     "ecommerce": "E-commerce",
     "showcase": "Site Vitrine",
     "saas": "SaaS",
+    "shopsTma": "Shops en TMA",
+    "tma": {
+      "subtitle": "Support continu",
+      "title": "Maintenance & TMA Shopify",
+      "description": "Au-delà des créations, j'assure la TMA (tierce maintenance applicative) de boutiques Shopify : évolutions, correctifs, optimisations de performance et support continu au quotidien pour plus de 10 e-commerçants.",
+      "statValue": "10+",
+      "statLabel": "Boutiques accompagnées"
+    },
     "technologies": "Technologies",
     "visitSite": "Voir le site",
     "ctaSubtitle": "Prochain projet ?",
