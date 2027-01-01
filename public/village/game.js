@@ -133,7 +133,7 @@
 
   /* ---------- Fiches ---------- */
   function cardHTML(id, inBook) {
-    const pr = PROJECTS[id], c = id === 'jeux' ? T.jeux : T.npc[id].card, tags = pr?.tags || c.tags;
+    const pr = PROJECTS[id], c = T.npc[id].card, tags = pr?.tags || c.tags;
     const body = `<h3>${esc(pr?.name || c.t)}</h3>` + (c.s || c.d ? `<p class="sub"><span>${esc(c.s || '')}</span>${c.d ? `<span>${esc(c.d)}</span>` : ''}</p>` : '')
       + (c.p || []).map((p) => `<p>${esc(p)}</p>`).join('') + (c.l ? `<ul>${c.l.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : '')
       + (c.figs ? `<div class="figs">${c.figs.map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join('')}</div>` : '')
@@ -163,9 +163,9 @@
     const d = $('#dlg'); d.hidden = false; $('#card').replaceChildren(); $('#opts').replaceChildren(); portrait(n);
     const close = [[T.close, endTalk]];
     if (n.sign || n.cat) { d.querySelector('h2').textContent = n.sign ? T.signName : T.catName; type(n.sign ? T.signs[n.sign] : T.cat, () => options(close)); return; }
-    const t = T.npc[n.id], cardId = CARD_OF[n.id] || n.id, others = ALL.filter((x) => x !== 'theo').every((x) => found.has(x)); d.querySelector('h2').textContent = t.name;
+    const t = T.npc[n.id], others = ALL.filter((x) => x !== 'theo').every((x) => found.has(x)); d.querySelector('h2').textContent = t.name;
     type(n.id === 'theo' && others ? t.all[0] : t.say[0], () => {
-      discover(cardId); const c = $('#card'); c.innerHTML = cardHTML(cardId); c.scrollTop = 0;
+      discover(n.id); const c = $('#card'); c.innerHTML = cardHTML(n.id); c.scrollTop = 0;
       if (!t.after) { options(close); const u = PROJECTS[n.id]?.url; if (u) { const a = document.createElement('a'); a.className = 'btn'; a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = T.visit; $('#opts .btn').classList.add('line'); $('#opts').append(a); } return; }
       options([[T.next, () => { c.replaceChildren(); $('#opts').replaceChildren(); type(t.after, () => options(t.choices.map(([k, label], i) => [label, k === 'walk' ? endTalk : () => { $('#opts').replaceChildren(); type(t.rush, () => options([[T.notebook, () => { endTalk(); revealAll(); openBook(); }]])); }, i > 0]))); }]]);
     });
@@ -178,7 +178,7 @@
   const savePos = () => store.set('pos', [Math.round(hero.x), Math.round(hero.y)]);
 
   /* ---------- Carnet et carte ---------- */
-  const PLACE_OF = { garde: 'porte', crieuse: 'place', guilde: 'guilde', tma: 'marche', tour: 'tour', echoppe: 'echoppe', atelier: 'atelier', ecole: 'ecole', forge: 'forge', voyageuse: 'roulotte', jeux: 'jeux', theo: 'taverne' };
+  const PLACE_OF = { garde: 'porte', crieuse: 'place', guilde: 'guilde', tma: 'marche', tour: 'tour', echoppe: 'echoppe', atelier: 'atelier', ecole: 'ecole', forge: 'forge', voyageuse: 'roulotte', handballeur: 'jeux', echecs: 'jeux', esport: 'jeux', cuisinier: 'taverne', theo: 'taverne' };
   const placeOf = (id) => PLACE_OF[id] || 'marche';
   let tab = 'profil', panel = null, opener = null;
   function openPanel(kind) { if (mode.now !== 'play') return; for (const k in keys) keys[k] = false; opener = document.activeElement; mode.now = 'panel'; panel = kind; route = []; goal = null; $('#panel').hidden = false; $('#act').hidden = true; hideHint(); drawPanel(); $('#panel-body').scrollTop = 0; $('#panel-close').focus({ preventScroll: true }); }
@@ -251,7 +251,7 @@
     for (let i = 0; i < 4; i++) { const a = t * (0.5 + i * 0.07) + i * 1.7, x = 9.5 * TILE + Math.cos(a) * (46 + i * 7), y = 9 * TILE + Math.sin(a) * (20 + i * 4), s = PIG[Math.floor(t * 8 + i) % 2]; b.save(); b.translate(Math.round(x) - ox, Math.round(y) - oy); if (Math.sin(a) > 0) b.scale(-1, 1); b.drawImage(s, -7, -6); b.restore(); }
     for (const l of leaves) { l.y += l.s * dt; l.x += Math.sin(t * 1.3 + l.p) * 9 * dt + 5 * dt; const x = ((l.x - ox) % (VW + 20) + VW + 20) % (VW + 20) - 10, y = ((l.y - oy) % (VH + 20) + VH + 20) % (VH + 20) - 10, f = Math.sin(t * 3 + l.p * 2) > 0; b.fillStyle = l.c; b.fillRect(x | 0, y | 0, f ? 3 : 2, f ? 1 : 2); }
     // Bulles « ! » des habitants pas encore rencontrés
-    if (mode.now === 'play') for (const n of npcs) { if (n.sign || n.cat || found.has(CARD_OF[n.id] || n.id)) continue; const y = n.y - (n.stall && n.id !== 'theo' ? 59 : 46) + Math.round(calm ? 0 : Math.sin(t * 4 + n.phase) * 1.4); b.drawImage(MARK, Math.round(n.x - 6) - ox, Math.round(y) - oy); }
+    if (mode.now === 'play') for (const n of npcs) { if (n.sign || n.cat || found.has(n.id)) continue; const y = n.y - (n.stall && n.id !== 'theo' ? 59 : 46) + Math.round(calm ? 0 : Math.sin(t * 4 + n.phase) * 1.4); b.drawImage(MARK, Math.round(n.x - 6) - ox, Math.round(y) - oy); }
     ctx.fillStyle = INK; ctx.fillRect(0, 0, cvs.width, cvs.height); ctx.drawImage(buf, -Math.round((vx - ox) * S), -Math.round((vy - oy) * S), VW * S, VH * S);
     if (stick.on) { const q = cvs.width / cvs.clientWidth, dx = stick.cx - down.x, dy = stick.cy - down.y, d = Math.hypot(dx, dy) || 1, m = Math.min(46, d); ctx.globalAlpha = 0.5; ctx.fillStyle = INK; ctx.beginPath(); ctx.arc(down.x * q, down.y * q, 52 * q, 0, 7); ctx.fill(); ctx.globalAlpha = 0.95; ctx.fillStyle = '#f0c419'; ctx.beginPath(); ctx.arc((down.x + dx / d * m) * q, (down.y + dy / d * m) * q, 22 * q, 0, 7); ctx.fill(); ctx.globalAlpha = 1; }
   }

@@ -154,7 +154,7 @@ export async function getStaticProps({ locale }) {
   const sections = SECTIONS.map(([key, ids]) => ({
     title: T.sections[key],
     cards: ids.map((id) => {
-      const card = id === 'jeux' ? T.jeux : T.npc[id].card;
+      const card = T.npc[id].card;
       const project = PROJECTS[id];
       const tags = project?.tags || card.tags;
       return {
@@ -167,7 +167,7 @@ export async function getStaticProps({ locale }) {
           ...(card.p || []),
           ...(card.l || []),
           ...(card.figs || []).map(([n, label]) => `${n} ${label}`),
-          ...(card.rows || []).map((row) => row.filter(Boolean).join(', ')),
+          ...(card.rows || []).map(([name, ...rest]) => `${name} : ${rest.filter(Boolean).join(', ')}`),
           ...(card.groups || []).map(([name, list]) => `${name} : ${list.join(', ')}`),
           ...(tags ? [tags.join(', ')] : []),
         ],

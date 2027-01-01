@@ -64,7 +64,7 @@ function buildWorld() {
   npc('garde', 'garde', 26.4, 41.3); npc('crieuse', 'crieuse', 24.6, 32.6); npc('voyageuse', 'voyageuse', 34.5, 37.8);
   npc('ecole', 'moine', 17.4, 41.2); npc('atelier', 'maitre', 8.5, 37.3); npc('echoppe', 'marchande', 17.5, 31.9); npc('tour', 'messager', 11.5, 17.5);
   npc('guilde', 'dame', 26.5, 10.2); npc('forge', 'forgeronne', 44.4, 17.7);
-  npc('echecs', 'echecs', 41.5, 27.6); npc('handballeur', 'handballeur', 49.5, 30.6); npc('esport', 'esport', 49.5, 27);
+  npc('echecs', 'echecs', 41.5, 27.6); npc('handballeur', 'handballeur', 49.5, 30.6); npc('esport', 'esport', 49.5, 27); npc('cuisinier', 'cuisinier', 48.5, 42.4);
   npc('theo', 'theo', 44.5, 41.2, { front: [44, 43], stall: true });
   put(Props.table(), 44.5, 42.1, { shadow: 0.3 }); block(43, 41, 3, 1);
 

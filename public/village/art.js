@@ -390,6 +390,7 @@ function drawChar(o, dir, f) {
   if (hat === 'beret') { r(3, 2, 10, 2, hc[2]); r(4, 1, 8, 1, hc[3]); r(3, 4, 9, 1, hc[1]); r(8, 0, 1, 1, hc[1]); }
   if (hat === 'couronne') { r(4, 2, 8, 2, PAL.gold[2]); r(4, 0, 1, 2, PAL.gold[2]); r(7, 0, 2, 2, PAL.gold[3]); r(11, 0, 1, 2, PAL.gold[1]); }
   if (hat === 'foulard') { r(4, 1, 8, 3, hc[2]); r(4, 1, 6, 1, hc[3]); r(4, 4, 8, 1, hc[1]); if (dir !== 'down') r(11, 4, 2, 4, hc[1]); }
+  if (hat === 'toque') { r(3, -2, 10, 4, '#f4efe0'); r(4, -3, 8, 1, '#fffaf0'); r(4, 2, 8, 2, '#f4efe0'); r(4, 3, 8, 1, '#cfc6ae'); r(11, -2, 2, 4, '#cfc6ae'); }
   if (hat === 'plume') { r(3, 3, 10, 1, hc[1]); r(4, 1, 8, 2, hc[2]); r(10, -2, 1, 4, PAL.gold[3]); r(11, -3, 1, 4, PAL.gold[2]); }
   if (dir === 'down' && o.hold) o.hold(r);
   p.outline(INK);
@@ -423,6 +424,7 @@ const CAST = {
   handballeur: { skin: SKIN.a, hair: HAIR.blond, top: ['#6e2b1d', '#d3472b', '#e2633b', '#f2a057'], pants: '#f4efe0', hold: (r) => { r(12, 13, 4, 4, '#f0c419'); r(12, 15, 4, 1, '#9a6510'); r(13, 13, 1, 1, '#ffe27a'); } },
   echecs: { skin: SKIN.d, hair: HAIR.gris, beard: HAIR.gris, beardLong: true, hat: 'capuche', hatPal: 'slate', top: PAL.slate, robe: true },
   esport: { skin: SKIN.c, hair: HAIR.noir, hairStyle: 'spiky', top: PAL.teal, belt: '#f0c419', hold: (r) => { r(5, 13, 6, 3, INK); r(6, 14, 1, 1, '#f0c419'); r(9, 14, 1, 1, '#e2633b'); } },
+  cuisinier: { skin: SKIN.b, hair: HAIR.roux, beard: HAIR.roux, hat: 'toque', top: PAL.red, apron: '#f4efe0', hold: (r) => { r(13, 8, 1, 7, PAL.wood[2]); r(12, 15, 3, 2, PAL.stone[2]); } },
 };
 
 // Petits animaux : poule, chat, pigeon en vol.
