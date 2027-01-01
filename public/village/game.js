@@ -141,6 +141,7 @@
       + (c.groups ? `<dl>${c.groups.map(([a, l]) => `<div><dt>${esc(a)}</dt><dd class="tags">${l.map((x) => `<span>${esc(x)}</span>`).join('')}</dd></div>`).join('')}</dl>` : '')
       + (tags ? `<div class="tags">${tags.map((x) => `<span>${esc(x)}</span>`).join('')}</div>` : '')
       + (pr?.url && inBook ? `<div class="row"><a class="btn" href="${pr.url}" target="_blank" rel="noopener">${esc(T.visit)}</a></div>` : '')
+      + (c.page ? `<div class="row"><a class="btn" href="${c.page.url}">${esc(c.page.t)}</a></div>` : '')
       + (c.contact ? `<div class="row"><a class="btn" data-cv href="${LINKS.cv[lang]}" download>${esc(T.cv)}</a></div><div class="contact"><a href="mailto:${LINKS.mail}"><span>${esc(T.email)}</span><b>${LINKS.mail}</b></a><a href="${LINKS.telHref}"><span>${esc(T.phone)}</span><b>${LINKS.tel}</b></a><a href="${LINKS.linkedin}" target="_blank" rel="noopener"><span>LinkedIn</span><b>Théo Le Sommier</b></a></div>` : '');
     return pr ? `<article class="fiche proj"><img src="/village/img/${pr.img}.webp" alt="${esc(pr.name)}" width="1120" height="700"><div>${body}</div></article>` : `<article class="fiche">${body}</article>`;
   }

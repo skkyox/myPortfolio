@@ -7,7 +7,11 @@ const nextConfig = {
   },
   // L'ancienne page des réalisations est devenue le marché du village.
   async redirects() {
-    return [{ source: '/realisations', destination: '/', permanent: true }];
+    return [
+      { source: '/realisations', destination: '/', permanent: true },
+      // Page en français seulement. /en/ désigne ici l'adresse sans préfixe (langue par défaut).
+      { source: '/en/developpeur-react-native-lyon', destination: '/fr/developpeur-react-native-lyon', locale: false, permanent: true },
+    ];
   },
 };
 

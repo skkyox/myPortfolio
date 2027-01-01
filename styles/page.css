@@ -1,0 +1,68 @@
+/* Pages de texte (préfixe pg-) : mêmes couleurs, polices et cadres que le village. */
+.pg{min-height:100%;padding:var(--st) 0 calc(28px + var(--sb));font-size:23px;line-height:1.34}
+.pg-in{width:100%;max-width:1160px;margin-inline:auto;padding-inline:20px}
+.pg p,.pg dd{text-wrap:pretty}
+.pg p a{color:var(--gold3);text-decoration-thickness:2px;text-underline-offset:4px}
+.pg p a:hover{color:var(--gold)}
+.pg h1,.pg h2{font-family:'Jacquard 24',serif;font-weight:400;color:var(--gold);text-wrap:balance}
+.pg h1{font-size:clamp(60px,17.5vw,104px);line-height:.84}
+.pg h2{font-size:clamp(46px,7vw,68px);line-height:.92}
+.pg h3{font-size:28px;font-weight:400;line-height:1.12;color:var(--gold3);text-wrap:balance}
+.pg section{padding-block:clamp(56px,8vw,96px)}
+
+.pg-top{display:flex;justify-content:space-between;gap:16px;padding-block:16px}
+.pg-top .key{text-decoration:none}
+
+.pg-hero{display:grid;gap:36px;padding-block:20px 8px}
+.pg-hero .pg-lead{font-size:26px;line-height:1.26;margin-top:24px}
+.pg-hero p+p{margin-top:12px}
+.pg-hero .row{margin-top:24px}
+.pg .btn{min-height:52px;font-size:24px;overflow-wrap:anywhere}
+
+/* La scène est affichée à deux fois sa taille d'origine, pour garder des pixels nets. */
+.pg-scene{margin:0 4px;max-width:528px;background:var(--ink);box-shadow:0 -4px 0 var(--gold),0 4px 0 var(--gold),-4px 0 0 var(--gold),4px 0 0 var(--gold)}
+.pg-scene div{overflow:hidden;display:flex;justify-content:center}
+.pg-scene img{display:block;flex:none;width:528px;height:464px;image-rendering:pixelated}
+.pg-scene figcaption{padding:12px 16px 15px;font-size:22px;line-height:1.2;border-top:4px solid var(--gold)}
+.pg-scene b{display:block;font-weight:400;color:var(--gold);margin-bottom:3px}
+
+.pg-split{display:grid;gap:44px;margin-top:28px}
+.pg-text{max-width:60ch}
+.pg-text h3{margin-top:30px}.pg-text h3+p{margin-top:6px}
+
+/* Le tableau des versions est une tour : créneaux en haut, un étage par version. */
+.pg-tower{--stone:#34323c;--joint:#232128;padding-top:22px;align-self:start;background:repeating-linear-gradient(90deg,var(--stone) 0 34px,transparent 34px 58px) 0 0/100% 22px no-repeat}
+.pg-tower table{width:100%;border-collapse:collapse;background:var(--stone)}
+.pg-tower caption{caption-side:bottom;padding-top:12px;font-size:20px;line-height:1.2;text-align:left;color:#cfc9b6}
+.pg-tower th,.pg-tower td{font-weight:400;text-align:left;padding:9px 16px;border-bottom:4px solid var(--joint)}
+.pg-tower thead th{font-size:20px;color:#cfc9b6;padding-block:12px 10px}
+.pg-tower tbody th,.pg-tower td{height:62px}
+.pg-tower td{font-variant-numeric:tabular-nums}
+.pg-tower td:nth-child(2){font:400 46px/1 'Jacquard 24',serif;color:var(--gold);padding-block:0 12px}
+.pg-tower tbody tr:nth-child(odd){background:#3d3b46}
+.pg-tower tbody tr:last-child>*{border-bottom:0}
+
+.pg-gold{background:var(--gold);color:var(--ink)}
+.pg-gold h2{color:var(--ink)}
+.pg-gold dl{display:grid;gap:0 48px;margin-top:28px}
+.pg-gold dl div{border-top:4px solid var(--ink);padding:16px 0 26px}
+.pg-gold dt{font-size:29px;line-height:1.08}
+.pg-gold dd{margin-top:7px;color:#3a300f;max-width:52ch}
+
+.pg-faq>div{margin-top:28px;display:grid;gap:34px}
+.pg-faq p{margin-top:8px;max-width:62ch}
+.pg .pg-contact{padding-top:0}
+.pg-contact p{margin-top:14px}
+.pg-contact .row{margin-top:22px}
+.pg-foot{display:grid;gap:6px;padding-top:24px;color:#cfc9b6;font-size:21px}
+
+@media(min-width:620px){.pg-gold dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){
+  /* Le plus long mot du titre doit tenir dans sa colonne, à côté de la scène. */
+  .pg h1{font-size:clamp(78px,calc((100vw - 632px)*.215),104px)}
+  .pg-hero{grid-template-columns:minmax(0,1fr) 528px;gap:64px;align-items:center;padding-block:28px 24px}
+  .pg-split{grid-template-columns:minmax(0,1fr) 440px;gap:72px;margin-top:34px}
+  .pg-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:64px;align-items:start}
+  .pg-faq>div{margin-top:8px}
+  .pg-foot{grid-template-columns:repeat(2,auto);justify-content:space-between}
+}

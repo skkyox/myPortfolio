@@ -132,6 +132,7 @@ function TextVersion({ ui, sections, links, locale }) {
               {(card.sub || card.date) && <p>{[card.sub, card.date].filter(Boolean).join(', ')}</p>}
               {card.lines.map((line) => <p key={line}>{line}</p>)}
               {card.url && <p><a href={card.url} tabIndex={-1}>{card.url}</a></p>}
+              {card.page && <p><a href={card.page.url} tabIndex={-1}>{card.page.t}</a></p>}
             </div>
           ))}
         </section>
@@ -161,6 +162,7 @@ export async function getStaticProps({ locale }) {
         sub: card.s || null,
         date: card.d || null,
         url: project?.url || null,
+        page: card.page || null,
         lines: [
           ...(card.p || []),
           ...(card.l || []),

@@ -12,6 +12,7 @@ export default function Seo({
   path = '/',
   image = '/profile.jpg',
   type = 'website',
+  locales = ['en', 'fr'],
   jsonLd,
 }) {
   const { locale } = useRouter();
@@ -31,9 +32,10 @@ export default function Seo({
       <meta name="description" content={description} />
       <link rel="canonical" href={canonical} />
 
-      <link rel="alternate" hrefLang="en" href={enUrl} />
-      <link rel="alternate" hrefLang="fr" href={frUrl} />
-      <link rel="alternate" hrefLang="x-default" href={enUrl} />
+      {/* hreflang : seulement si la page existe dans les deux langues. */}
+      {locales.length > 1 && <link rel="alternate" hrefLang="en" href={enUrl} />}
+      {locales.length > 1 && <link rel="alternate" hrefLang="fr" href={frUrl} />}
+      {locales.length > 1 && <link rel="alternate" hrefLang="x-default" href={enUrl} />}
 
       {/* Open Graph */}
       <meta property="og:type" content={type} />

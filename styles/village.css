@@ -2,8 +2,10 @@
 @font-face{font-family:'Jersey 20';font-display:swap;src:url(/village/fonts/jersey-20.woff2) format('woff2')}
 :root{--ink:#1b1a20;--ink2:#2b2931;--gold:#f0c419;--gold2:#d39a12;--gold3:#ffe27a;--paper:#fff6d8;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--ink);overscroll-behavior:none}
-body{color-scheme:dark;color:var(--paper);font:400 21px/1.25 'Jersey 20',ui-monospace,Menlo,monospace;font-synthesis:none;letter-spacing:.01em;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;margin:0;background:var(--ink)}
+html:has(#game),html:has(#game) body{overflow:hidden;overscroll-behavior:none}
+html:has(#game) body{user-select:none;-webkit-user-select:none}
+body{color-scheme:dark;color:var(--paper);font:400 21px/1.25 'Jersey 20',ui-monospace,Menlo,monospace;font-synthesis:none;letter-spacing:.01em;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
 button,a{font:inherit;color:inherit;touch-action:manipulation}
