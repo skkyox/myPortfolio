@@ -5,11 +5,11 @@ import Seo, { SITE_URL } from '../components/Seo';
 const SEO = {
   fr: {
     title: 'Théo Le Sommier — Développeur Web & Mobile à Lyon',
-    description: "Développeur web & mobile freelance à Lyon. Expert React, React Native, Next.js et Shopify (Liquid, Headless, TMA). 6 ans d'expérience au service de vos projets e-commerce et applicatifs.",
+    description: 'Développeur React Native, Next.js et Shopify à Lyon, disponible en CDI ou en freelance. Son portfolio est un village en pixel art à visiter.',
   },
   en: {
     title: 'Théo Le Sommier — Web & Mobile Developer in Lyon',
-    description: 'Freelance web & mobile developer in Lyon. Expert in React, React Native, Next.js and Shopify (Liquid, Headless, maintenance). 6 years of experience for your e-commerce and app projects.',
+    description: 'React Native, Next.js and Shopify developer in Lyon, France, open to permanent and freelance work. His portfolio is a pixel art village you can walk around.',
   },
 };
 
@@ -38,11 +38,12 @@ export default function Village({ locale, ui, sections, links }) {
     '@type': 'Person',
     name: ui.title,
     jobTitle: sections[0].cards[0].sub,
-    description: SEO[locale].description,
+    description: sections[0].cards[0].lines.join(' '),
     url: SITE_URL,
     image: `${SITE_URL}/profile.jpg`,
     email: `mailto:${links.mail}`,
-    sameAs: [links.linkedin],
+    sameAs: [links.linkedin, 'https://github.com/skkyox'],
+    worksFor: { '@type': 'Organization', name: 'Deweto', url: 'https://deweto-agency.com/' },
     address: { '@type': 'PostalAddress', addressLocality: 'Lyon', postalCode: '69007', addressCountry: 'FR' },
     knowsAbout: ['React', 'React Native', 'Next.js', 'Vue.js', 'Shopify', 'Shopify Liquid', 'Headless commerce'],
   };
