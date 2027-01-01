@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import { Analytics } from '@vercel/analytics/next';
 import '../styles/village.css';
 
 export default function App({ Component, pageProps }) {
@@ -11,6 +12,7 @@ export default function App({ Component, pageProps }) {
         <meta name="theme-color" content="#1b1a20" />
       </Head>
       <Component {...pageProps} />
+      <Analytics />
     </>
   );
 }

@@ -7,7 +7,7 @@ const nextConfig = {
   },
   // L'ancienne page des réalisations est devenue le marché du village.
   async redirects() {
-    return [{ source: '/realisations', destination: '/', permanent: false }];
+    return [{ source: '/realisations', destination: '/', permanent: true }];
   },
 };
 
